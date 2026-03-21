@@ -64,8 +64,8 @@ services:
   # Frontend (Development)
   frontend:
     build:
-      context: ./frontend
-      dockerfile: ../infra/Dockerfile.frontend
+      context: .  # CHANGED: Use root so it can see /infra
+      dockerfile: infra/Dockerfile.frontend
     container_name: judgmind-frontend
     environment:
       VITE_API_URL: http://localhost:3001

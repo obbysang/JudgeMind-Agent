@@ -16,7 +16,7 @@ class MockRedis {
     return this.data.get(key) || null;
   }
 
-  async setex(key, ttl, value) {
+  async set(key, value, options) {
     this.data.set(key, value);
   }
 }

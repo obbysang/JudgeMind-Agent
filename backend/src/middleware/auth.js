@@ -39,10 +39,10 @@ async function generateRefreshToken(userId) {
   );
 
   const redis = await getRedis();
-  await redis.setex(
+  await redis.set(
     KEYS.authRefresh(userId),
-    TTL.refresh,
-    refreshToken
+    refreshToken,
+    { EX: TTL.refresh }
   );
 
   return refreshToken;

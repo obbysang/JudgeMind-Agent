@@ -33,22 +33,22 @@ class DebateOrchestrator {
     };
 
     // Store in Redis
-    await this.redis.setex(
+    await this.redis.set(
       `debate:${debateId}:config`,
-      7200, // 2 hours TTL
-      JSON.stringify(config)
+      JSON.stringify(config),
+      { EX: 7200 }
     );
 
-    await this.redis.setex(
+    await this.redis.set(
       `debate:${debateId}:status`,
-      7200,
-      'pending'
+      'pending',
+      { EX: 7200 }
     );
 
-    await this.redis.setex(
+    await this.redis.set(
       `debate:${debateId}:transcript`,
-      7200,
-      JSON.stringify([])
+      JSON.stringify([]),
+      { EX: 7200 }
     );
 
     return debateId;
@@ -71,7 +71,7 @@ class DebateOrchestrator {
       const { proposal, agentConfigs } = config;
 
       // Update status to running
-      await this.redis.setex(`debate:${debateId}:status`, 7200, 'running');
+      await this.redis.set(`debate:${debateId}:status`, 'running', { EX: 7200 });
 
       // Decrypt API keys and create agents
       const agents = await this.createAgents(agentConfigs);
@@ -95,13 +95,13 @@ class DebateOrchestrator {
       await this.saveDebate(debateId, config, transcript, verdict);
 
       // Update status to done
-      await this.redis.setex(`debate:${debateId}:status`, 7200, 'done');
+      await this.redis.set(`debate:${debateId}:status`, 'done', { EX: 7200 });
 
       sendEvent('done', { debateId });
 
     } catch (error) {
       console.error('Debate error:', error);
-      await this.redis.setex(`debate:${debateId}:status`, 7200, 'error');
+      await this.redis.set(`debate:${debateId}:status`, 'error', { EX: 7200 });
       sendEvent('error', { message: error.message });
       throw error;
     }
@@ -156,10 +156,10 @@ class DebateOrchestrator {
       transcript.push(turn);
 
       // Update Redis transcript
-      await this.redis.setex(
+      await this.redis.set(
         `debate:${debateId}:transcript`,
-        7200,
-        JSON.stringify(transcript)
+        JSON.stringify(transcript),
+        { EX: 7200 }
       );
 
       sendEvent('agent_done', {
@@ -223,10 +223,10 @@ class DebateOrchestrator {
       };
       transcript.push(turn);
 
-      await this.redis.setex(
+      await this.redis.set(
         `debate:${debateId}:transcript`,
-        7200,
-        JSON.stringify(transcript)
+        JSON.stringify(transcript),
+        { EX: 7200 }
       );
 
       sendEvent('agent_done', {
@@ -284,10 +284,10 @@ class DebateOrchestrator {
       };
       transcript.push(turn);
 
-      await this.redis.setex(
+      await this.redis.set(
         `debate:${debateId}:transcript`,
-        7200,
-        JSON.stringify(transcript)
+        JSON.stringify(transcript),
+        { EX: 7200 }
       );
 
       sendEvent('agent_done', {
@@ -395,10 +395,10 @@ class DebateOrchestrator {
       completedAt: new Date().toISOString()
     };
 
-    await this.redis.setex(
+    await this.redis.set(
       `debate:${debateId}:complete`,
-      7200,
-      JSON.stringify(debateData)
+      JSON.stringify(debateData),
+      { EX: 7200 }
     );
 
     return debateData;

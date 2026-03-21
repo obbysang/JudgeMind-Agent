@@ -61,6 +61,9 @@ app.use(cookieParser());
 // Sanitization
 app.use(sanitizeAll);
 
+// Environment check
+const isProduction = process.env.NODE_ENV === 'production';
+
 // Request logging
 app.use(morgan(isProduction ? 'combined' : 'dev', {
   stream: {
@@ -96,9 +99,6 @@ app.use((req, res) => {
 
 // Global error handler
 app.use(errorHandler);
-
-// Environment check
-const isProduction = process.env.NODE_ENV === 'production';
 
 // Required environment variables
 const requiredEnv = [

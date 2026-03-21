@@ -301,10 +301,10 @@ router.post('/:id/share', requireAuth, async (req, res, next) => {
       }
 
       // Store share token in Redis temporarily
-      await redis.setex(
+      await redis.set(
         KEYS.shareToken(shareToken),
-        TTL.share,
-        debateId
+        debateId,
+        { EX: TTL.share }
       );
     }
 

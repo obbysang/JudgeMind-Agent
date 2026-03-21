@@ -12,7 +12,7 @@
     "migrate": "node src/db/migrate.js"
   },
   "dependencies": {
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
@@ -31,7 +31,7 @@
   "devDependencies": {
     "nodemon": "^3.0.2",
     "supertest": "^6.3.3",
-    "vitest": "^1.1.0"
+    "vitest": "^4.1.0"
   },
   "engines": {
     "node": ">=18.0.0"
