@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0D0D0D;
+  --accent: #FF4D00;
+  --blue: #0057FF;
+  --muted: #555555;
+  --bg: #F5F5F0;
+  --bg-dark: #1A1A1A;
+  --surface-dark: #242424;
+}
+
+@layer base {
+  * {
+    @apply border-gray-800;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-bg-dark text-white min-h-screen;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-medium 
+           hover:bg-accent/90 transition-colors duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface-dark text-white px-6 py-3 rounded-lg font-medium 
+           border border-gray-700 hover:bg-surface-dark/80 transition-colors duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .input-field {
+    @apply w-full bg-surface-dark border border-gray-700 rounded-lg px-4 py-3 
+           text-white placeholder-gray-500
+           focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent
+           transition-colors duration-200;
+  }
+  
+  .card {
+    @apply bg-surface-dark rounded-xl border border-gray-800 p-6;
+  }
+  
+  .card-hover {
+    @apply hover:border-gray-700 transition-colors duration-200;
+  }
+  
+  .agent-investor { @apply text-green-400; }
+  .agent-engineer { @apply text-blue-400; }
+  .agent-ethicist { @apply text-purple-400; }
+  .agent-enduser { @apply text-orange-400; }
+  .agent-skeptic { @apply text-red-400; }
+  .agent-synthesizer { @apply text-accent; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-stream {
+    animation: stream-cursor 1s ease-in-out infinite;
+  }
+  
+  @keyframes stream-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(255, 77, 0, 0.3);
+}
